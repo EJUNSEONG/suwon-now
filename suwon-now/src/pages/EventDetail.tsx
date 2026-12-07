@@ -58,6 +58,7 @@ function EventDetail() {
         setError(
           "일정 정보를 찾을 수 없습니다."
         );
+
         setLoading(false);
         return;
       }
@@ -81,6 +82,7 @@ function EventDetail() {
         setError(
           "일정 정보를 찾을 수 없습니다."
         );
+
         setLoading(false);
         return;
       }
@@ -109,6 +111,47 @@ function EventDetail() {
 
     fetchEvent();
   }, [eventId]);
+
+  // ========================================
+  // 행사 상세 페이지 SEO 설정 (추가)
+  // ========================================
+
+  useEffect(() => {
+    if (!event) return;
+
+    // 행사별 검색 제목
+
+    document.title =
+      `${event.title} | 수원플레이(SUWON PLAY)`;
+
+    // 행사별 검색 설명
+
+    const description =
+      event.description
+        ?.trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 160) ||
+      `${event.title}의 일정, 장소 및 상세 정보를 수원플레이에서 확인하세요.`;
+
+    let metaDescription =
+      document.querySelector<HTMLMetaElement>(
+        'meta[name="description"]'
+      );
+
+    if (!metaDescription) {
+      metaDescription =
+        document.createElement("meta");
+
+      metaDescription.name = "description";
+
+      document.head.appendChild(
+        metaDescription
+      );
+    }
+
+    metaDescription.content = description;
+
+  }, [event]);
 
   // ========================================
   // 날짜 표시
@@ -308,6 +351,7 @@ function EventDetail() {
                     {/* 홈팀 */}
 
                     <div className="event-detail-match-team">
+
                       <div className="event-detail-match-logo">
                         <img
                           src={match.home.logo}
@@ -318,6 +362,7 @@ function EventDetail() {
                       <span>
                         {match.home.name}
                       </span>
+
                     </div>
 
                     {/* VS */}
@@ -329,6 +374,7 @@ function EventDetail() {
                     {/* 원정팀 */}
 
                     <div className="event-detail-match-team">
+
                       <div className="event-detail-match-logo">
                         <img
                           src={match.away.logo}
@@ -339,7 +385,9 @@ function EventDetail() {
                       <span>
                         {match.away.name}
                       </span>
+
                     </div>
+
                   </div>
 
                   {/* 두 줄 문구 */}
@@ -348,6 +396,7 @@ function EventDetail() {
                     event.card_line2) && (
 
                     <div className="event-detail-match-copy">
+
                       {event.card_line1 && (
                         <div>
                           {event.card_line1}
@@ -359,6 +408,7 @@ function EventDetail() {
                           {event.card_line2}
                         </div>
                       )}
+
                     </div>
 
                   )}
@@ -366,6 +416,7 @@ function EventDetail() {
                   {/* 경기 날짜 / 시간 / 장소 */}
 
                   <div className="event-detail-match-meta">
+
                     <div>
                       {getEventDateText(event)}
 
@@ -380,6 +431,7 @@ function EventDetail() {
                         {event.place}
                       </div>
                     )}
+
                   </div>
 
                 </div>
@@ -423,6 +475,7 @@ function EventDetail() {
               <div className="event-detail-meta">
 
                 <div>
+
                   <span>
                     일정
                   </span>
@@ -430,11 +483,13 @@ function EventDetail() {
                   <strong className="event-detail-meta-emphasis">
                     {getEventDateText(event)}
                   </strong>
+
                 </div>
 
                 {event.event_time && (
 
                   <div>
+
                     <span>
                       시간
                     </span>
@@ -444,6 +499,7 @@ function EventDetail() {
                         event.event_time
                       )}
                     </strong>
+
                   </div>
 
                 )}
@@ -451,6 +507,7 @@ function EventDetail() {
                 {event.place && (
 
                   <div>
+
                     <span>
                       장소
                     </span>
@@ -458,6 +515,7 @@ function EventDetail() {
                     <strong>
                       {event.place}
                     </strong>
+
                   </div>
 
                 )}
@@ -469,6 +527,7 @@ function EventDetail() {
               {event.description && (
 
                 <div className="event-detail-description">
+
                   <h2>
                     일정 소개
                   </h2>
@@ -476,6 +535,7 @@ function EventDetail() {
                   <p>
                     {event.description}
                   </p>
+
                 </div>
 
               )}
